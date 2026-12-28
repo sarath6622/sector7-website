@@ -21,7 +21,8 @@ const TYPE_TO_PATHS: Record<string, string[]> = {
   blogPost:       ["/blog", "/blog/[slug]"],
   facility:       ["/facilities"],
   testimonial:    ["/"],
-  siteSettings:   ["/"],
+  // siteSettings is intentionally absent: the footer uses it on every page, so it
+  // falls through to the revalidate-everything branch below.
 };
 
 export async function POST(req: NextRequest) {
@@ -53,7 +54,7 @@ export async function POST(req: NextRequest) {
         if (_type === "trainer")   revalidatePath(`/trainers/${slug.current}`);
       }
     } else {
-      // Unknown type — revalidate all pages from the root layout
+      // siteSettings or unknown type — revalidate all pages from the root layout
       revalidatePath("/", "layout");
     }
 

@@ -77,7 +77,7 @@ export async function Footer() {
   let settings: SiteSettings = {};
   if (isSanityConfigured) {
     try {
-      settings = (await sanityClient.fetch<SiteSettings>(SITE_SETTINGS_QUERY)) ?? {};
+      settings = (await sanityClient.fetch<SiteSettings>(SITE_SETTINGS_QUERY, {}, { next: { revalidate: 3600 } })) ?? {};
     } catch { /* fall through */ }
   }
 

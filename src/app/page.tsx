@@ -10,7 +10,7 @@ import { CTABanner } from "@/components/home/CTABanner";
 import { FAQ } from "@/components/home/FAQ";
 import type { FAQItem } from "@/components/home/FAQAccordion";
 import { sanityClient, urlFor, isSanityConfigured } from "@/lib/sanity/client";
-import { ALL_TRAINERS_QUERY, FEATURED_TRANSFORMATIONS_QUERY, FACILITIES_PREVIEW_QUERY, HERO_IMAGE_QUERY, HOME_FAQS_QUERY } from "@/lib/sanity/queries";
+import { ALL_TRAINERS_QUERY, FEATURED_TRANSFORMATIONS_QUERY, FACILITIES_PREVIEW_QUERY, HERO_IMAGE_QUERY, HOME_FAQS_QUERY, SITE_SETTINGS_QUERY } from "@/lib/sanity/queries";
 import type { TrainerPreviewItem } from "@/components/home/TrainersPreview";
 import type { TransformationPreviewItem } from "@/components/home/TransformationPreview";
 import { generateMetadata as buildMetadata, generateJSONLD } from "@/lib/seo";
@@ -149,6 +149,14 @@ export default async function HomePage() {
     } catch { /* fall through to static */ }
   }
 
+  // ── Contact details ─────────────────────────────────────────────────────────
+  let contact: { phone?: string; email?: string; address?: string } = {};
+  if (isSanityConfigured) {
+    try {
+      contact = (await sanityClient.fetch<typeof contact | null>(SITE_SETTINGS_QUERY)) ?? {};
+    } catch { /* fall through to fallbacks */ }
+  }
+
   const websiteLD = generateJSONLD("WebSite", {
     name: "Sector 7",
     url: SITE_URL,
@@ -183,7 +191,7 @@ export default async function HomePage() {
       <TransformationPreview items={transformationItems} />
       <TrainersPreview trainers={trainers} />
       <GoogleReviews />
-      <LocationPreview />
+      <LocationPreview phone={contact.phone} email={contact.email} address={contact.address} />
       <FAQ items={faqs} />
       <CTABanner />
     </>

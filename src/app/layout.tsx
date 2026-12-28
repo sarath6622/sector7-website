@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bebas_Neue, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteChrome }        from "@/components/layout/SiteChrome";
+import { Footer }            from "@/components/layout/Footer";
 import { GoogleAnalytics, MicrosoftClarity } from "@/components/layout/Analytics";
 import { sanityClient, isSanityConfigured } from "@/lib/sanity/client";
 import { SITE_SETTINGS_RATING_QUERY } from "@/lib/sanity/queries";
@@ -90,7 +91,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: localBusinessLD }}
         />
 
-        <SiteChrome>{children}</SiteChrome>
+        <SiteChrome footer={<Footer />}>{children}</SiteChrome>
 
         {/* Analytics — load after interactive, no-op if env vars not set */}
         <GoogleAnalytics />

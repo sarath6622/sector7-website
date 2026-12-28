@@ -12,6 +12,17 @@ interface HoursRow {
   close: string;
 }
 
+interface LocationPreviewProps {
+  phone?: string;
+  email?: string;
+  address?: string;
+}
+
+const FALLBACK = {
+  email: "info@sector7gym.com",
+  address: "near Infopark Expressway, Chittethukara,\nKakkanad, Kerala 682037",
+};
+
 const HOURS: HoursRow[] = [
   { day: "Monday",    open: "5:00 AM",  close: "11:00 PM" },
   { day: "Tuesday",   open: "5:00 AM",  close: "11:00 PM" },
@@ -26,11 +37,10 @@ const HOURS: HoursRow[] = [
  * LocationPreview — split layout: Google Maps embed + contact info + hours.
  * "use client" only to highlight today's row with getTodayDayName().
  *
- * TODO: Paste your Google Maps embed src into the <iframe> below.
- *   Get it from: Google Maps → Share → Embed a map → Copy HTML
- *   Extract the `src` attribute from the <iframe> tag.
+ * Contact details come from Sanity Site Settings via the homepage. Address and email
+ * have fallbacks; the phone row is hidden when no number is set.
  */
-export function LocationPreview() {
+export function LocationPreview({ phone, email, address }: LocationPreviewProps) {
   const today = getTodayDayName();
 
   return (
@@ -69,31 +79,28 @@ export function LocationPreview() {
                   size={17}
                   className="text-accent mt-0.5 flex-shrink-0"
                 />
-                <address className="font-body text-white/75 text-sm leading-relaxed not-italic">
-                  {/* TODO: Replace with actual address */}
-                  Your Street, Area Name
-                  <br />
-                  Kochi, Kerala — 682&thinsp;0XX
+                <address className="font-body text-white/75 text-sm leading-relaxed not-italic whitespace-pre-line">
+                  {address || FALLBACK.address}
                 </address>
               </div>
-              <div className="flex items-center gap-3">
-                <Phone size={17} className="text-accent flex-shrink-0" />
-                {/* TODO: Replace with actual phone number */}
-                <a
-                  href="tel:+919XXXXXXXXX"
-                  className="font-body text-white/75 text-sm hover:text-accent transition-colors"
-                >
-                  +91 9X XXXX XXXX
-                </a>
-              </div>
+              {phone && (
+                <div className="flex items-center gap-3">
+                  <Phone size={17} className="text-accent flex-shrink-0" />
+                  <a
+                    href={`tel:${phone.replace(/[\s\-()]/g, "")}`}
+                    className="font-body text-white/75 text-sm hover:text-accent transition-colors"
+                  >
+                    {phone}
+                  </a>
+                </div>
+              )}
               <div className="flex items-center gap-3">
                 <Mail size={17} className="text-accent flex-shrink-0" />
-                {/* TODO: Replace with actual email */}
                 <a
-                  href="mailto:info@sec7or.com"
+                  href={`mailto:${email || FALLBACK.email}`}
                   className="font-body text-white/75 text-sm hover:text-accent transition-colors"
                 >
-                  info@sec7or.com
+                  {email || FALLBACK.email}
                 </a>
               </div>
             </div>

@@ -13,10 +13,11 @@ const container: Variants = {
   visible: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
 };
 
+// Slide only, no opacity: the server-rendered HTML carries the initial state, so
+// starting at opacity 0 would hide the copy until the JavaScript has loaded.
 const item: Variants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { y: 24 },
   visible: {
-    opacity: 1,
     y: 0,
     transition: { duration: 0.75, ease: EASE },
   },
@@ -136,8 +137,8 @@ export function Hero({ heroImageUrl }: { heroImageUrl?: string | null }) {
         {/* Right: hero image placeholder (replace src with Sanity image URL) */}
         <motion.div
           className="hidden lg:block relative w-full h-[560px]"
-          initial={{ opacity: 0, x: 32 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ x: 32 }}
+          animate={{ x: 0 }}
           transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
           aria-hidden="true"
         >

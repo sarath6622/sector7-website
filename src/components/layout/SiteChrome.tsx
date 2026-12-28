@@ -2,10 +2,14 @@
 
 import { usePathname } from "next/navigation";
 import { Navbar }          from "@/components/layout/Navbar";
-import { Footer }          from "@/components/layout/Footer";
 import { MobileBottomCTA } from "@/components/layout/MobileBottomCTA";
 import { ScrollProgress }  from "@/components/layout/ScrollProgress";
 import { CursorGlow }      from "@/components/layout/CursorGlow";
+
+interface SiteChromeProps {
+  children: React.ReactNode;
+  footer: React.ReactNode;
+}
 
 /**
  * Wraps page content with the marketing-site chrome (fixed navbar, footer,
@@ -14,8 +18,12 @@ import { CursorGlow }      from "@/components/layout/CursorGlow";
  * The embedded Sanity Studio at /studio renders its own full-screen UI, so this
  * chrome MUST be skipped there — the fixed navbar (z-[60]) would otherwise
  * overlap the Studio and hide its top bar / fields.
+ *
+ * `footer` is passed in from the root layout rather than imported: Footer is an
+ * async server component, and importing it here would run it in the browser,
+ * where React re-invokes it (and its Sanity fetch) in an endless loop.
  */
-export function SiteChrome({ children }: { children: React.ReactNode }) {
+export function SiteChrome({ children, footer }: SiteChromeProps) {
   const pathname = usePathname();
 
   if (pathname?.startsWith("/studio")) {
@@ -31,7 +39,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <ScrollProgress />
       <Navbar />
       <main id="main-content">{children}</main>
-      <Footer />
+      {footer}
       <MobileBottomCTA />
     </>
   );

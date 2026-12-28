@@ -4,6 +4,34 @@
 
 ---
 
+## [2026-12-28] — Footer request loop + hidden hero headline
+
+Homepage reported slow in Safari. Server responses were fast (~0.15–0.3 s); the problem was client-side.
+
+### Fixed
+- `Footer` (async server component) was imported by `SiteChrome` (`"use client"`), so it ran in the browser and
+  React kept re-invoking it with its Sanity fetch: 20,301 `siteSettings` requests in ~12 s on one live desktop
+  visit. The root layout now renders `<Footer />` on the server and passes it to `SiteChrome` as `footer`.
+  Never import an async/server component from a `"use client"` file.
+- Hero copy and image no longer start at `opacity: 0` (slide only), so they show before the JavaScript loads.
+- Homepage "Visit SEC7OR" section showed placeholder address, phone and email. It now uses the same Sanity
+  Site Settings as the footer; the phone row is hidden if no number is set.
+
+### Changed
+- Footer's Sanity fetch uses `revalidate: 3600`, like the root layout's rating fetch.
+- `/api/revalidate`: `siteSettings` now revalidates every page (was only `/`), because the footer is now
+  part of each page's cached HTML. Matches what `api-routes.md` already described.
+
+### Verified
+- `tsc --noEmit` and `next build` pass. eslint on the touched areas: 2 pre-existing errors (Hero apostrophe, Navbar effect).
+- Old vs new local production builds, desktop homepage, Sanity mocked, median headline-visible time:
+  WebKit 1065 → 143 ms (5 runs each); Chromium not visible within 3.5 s → 409 ms (3 runs each).
+  Browser requests to Sanity: up to 38,694 → 0.
+- Footer is in the HTML of /, /about, /contact, /trainers, /blog; absent from /studio.
+- Not tested in Safari itself (remote automation is off) or on the live site.
+
+---
+
 ## [2026-11-28] — Coach photo correction
 
 ### Fixed
