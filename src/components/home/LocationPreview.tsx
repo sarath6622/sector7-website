@@ -49,7 +49,7 @@ export function LocationPreview({ phone, email, address }: LocationPreviewProps)
         <SectionHeading
           label="Find Us"
           heading="Visit <em>SEC7OR</em>"
-          subtitle="Conveniently located in Kochi, Kerala. Walk in any day — your first session is on us."
+          subtitle="Conveniently located in Kochi, Kerala. Walk in any day."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">

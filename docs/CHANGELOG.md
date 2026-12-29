@@ -4,6 +4,22 @@
 
 ---
 
+## [2026-12-29] — Canonical domain + share image
+
+### Fixed
+- Vercel Production `NEXT_PUBLIC_SITE_URL` was `https://sector7gym.com`, so canonicals, JSON-LD, OG URLs and the
+  sitemap pointed at the wrong domain. Now `https://www.sector7.in` (the apex redirects to www). Recreated as type
+  Config, since Vercel no longer accepts `NEXT_PUBLIC_` variables as Secrets. Preview still has the old value.
+- Added `public/images/og-image.jpg` (1200×630). Every page referenced it but the file never existed (404).
+
+### Removed
+- "Your first session is on us" from the homepage location section (free trials were discontinued).
+
+### Verified
+- Live: 8 pages have `https://www.sector7.in` canonicals with no `sector7gym.com` URLs; all 22 sitemap URLs use www.
+
+---
+
 ## [2026-12-28] — Footer request loop + hidden hero headline
 
 Homepage reported slow in Safari. Server responses were fast (~0.15–0.3 s); the problem was client-side.
