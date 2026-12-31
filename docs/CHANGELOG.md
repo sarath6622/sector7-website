@@ -14,6 +14,7 @@
 
 ### Removed
 - "Your first session is on us" from the homepage location section (free trials were discontinued).
+- "Your first session is free" from the built-in sample article `/blog/compound-lifts-beginners` (2026-12-31).
 
 ### Verified
 - Live: 8 pages have `https://www.sector7.in` canonicals with no `sector7gym.com` URLs; all 22 sitemap URLs use www.

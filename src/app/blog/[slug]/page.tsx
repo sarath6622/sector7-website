@@ -32,7 +32,7 @@ const POST_CONTENT: PostContent[] = [
       { heading: "3. The Bench Press", body: "Upper body pushing strength. The barbell bench press loads the chest, anterior delts, and triceps in a way no machine can replicate. Key cue: think about pulling the bar apart and driving your shoulder blades into the bench. This protects the shoulder joint under load." },
       { heading: "4. The Overhead Press", body: "Strict overhead pressing builds shoulder stability and full-body tension awareness. It's also the best indicator of raw pressing strength — you can't cheat it with momentum. Start light, nail the bracing, and build from there." },
       { heading: "5. The Pull-Up / Barbell Row", body: "Upper body pulling strength is chronically underdeveloped in most trainees. If you can't do pull-ups yet, start with assisted pull-ups or lat pulldowns. Pair vertical pulling with horizontal rowing (barbell or cable rows) for complete back development." },
-      { body: "Master these five movements and you will have built more muscle and strength than most people achieve in years of machine-based training. Start at SEC7OR with one of our strength coaches — your first session is free." },
+      { body: "Master these five movements and you will have built more muscle and strength than most people achieve in years of machine-based training. Start at SEC7OR with one of our strength coaches." },
     ],
   },
   {
